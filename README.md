@@ -19,10 +19,11 @@ Sistema embebido de adquisición, análisis espectral (FFT/STFT) y filtrado digi
 | Control I2C (`SDA` / `SCL`) | `GPIO8` / `GPIO9` | ADS1115 (`0x48`, `ADDR=GND`) | Potenciómetro 10 kΩ en `AIN0` |
 
 ## Estructura del repositorio
-- `etapa1_setup_lti/`: Loopback I2S, eco lineal feedforward (`y[n] = g(x[n] + αx[n-D])`), control de retardo con ADS1115 y validación numérica de impulso y superposición LTI.
-- `etapa2_fft_stft/`: Analizador espectral con `esp-dsp` (`N = 1024`, `Δf = 15,625 Hz`), comparación de ventanas, espectrograma STFT (`hop = 256`, 62,50 FPS) y detector cromático de notas.
-- `etapa3_filtros_integracion/`: Síntesis en MATLAB base e implementación en tiempo real de filtros pasabajos FIR (Kaiser, orden 64) e IIR (Butterworth bilineal SOS, orden 11) con medición de atenuación en vivo.
-- `informe/`: Informe técnico final en PDF y código fuente en LaTeX.
+- `esp32_etapa1/`: Firmware de loopback I2S, eco lineal feedforward (`y[n] = g(x[n] + αx[n-D])`) y control de retardo en vivo con ADS1115 (`EchoDSP.h`).
+- `esp32_etapa2/`: Firmware del analizador espectral y STFT en tiempo real con `esp-dsp`, comparación de ventanas y detector cromático de notas (`SpectrumDSP.h`).
+- `esp32_etapa3/`: Firmware integrado con filtros digitales FIR (Kaiser, orden 64) e IIR (Butterworth bilineal SOS, orden 11) conmutables en vivo y medición de atenuación (`Procesamiento.h`, `Coeficientes.h`).
+- `scripts_matlab_etapa2/`: Scripts en MATLAB para validación FFT, comparación de ventanas, espectrogramas STFT y captura acústica en vivo.
+- `scripts_matlab_etapa3/`: Scripts en MATLAB y gráficas de diseño y respuesta en frecuencia de los filtros FIR e IIR.
 
 ## Requisitos y ejecución
 1. **Arduino IDE 2.x** con paquete `esp32 by Espressif Systems v3.3.5` (placa `ESP32S3 Dev Module`, Monitor Serie a `115200` baudios). Para la Etapa 2 instalar/incluir `esp-dsp`.
