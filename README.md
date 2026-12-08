@@ -3,7 +3,7 @@
 Departamento de Ingeniería Eléctrica · Universidad de Concepción
 
 - **Grupo N.º:** XX
-- **Integrantes:** Nombre 1, Nombre 2, Nombre 3
+- **Integrantes:** Álvaro Medel, Felipe San Martin, Rodrigo Orrego
 
 ## Descripción
 Sistema embebido de adquisición, análisis espectral (FFT/STFT) y filtrado digital (FIR/IIR) de audio en tiempo real a **Fs = 16 000 Hz** sobre **ESP32-S3**, con micrófono digital I2S **INMP441**, amplificador clase D **MAX98357A** (parlante 4 Ω / 3 W) y control analógico I2C **ADS1115**.
