@@ -2,7 +2,7 @@
 **543 728 / 549350 – Procesamiento Digital de Señales**  
 Departamento de Ingeniería Eléctrica · Universidad de Concepción
 
-- **Grupo N.º:** XX
+- **Grupo N.º:** 3
 - **Integrantes:** Álvaro Medel, Felipe San Martin, Rodrigo Orrego
 
 ## Descripción
